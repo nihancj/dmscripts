@@ -15,6 +15,6 @@ else
 fi
 
 
-image=$(find $path -name '*.jpg' -or -name '*.png' -not -path '*/.git' | shuf | sxiv -io)
+image=$(find $path/ -name '*.jpg' -or -name '*.png' -not -path '*/.git' | shuf | sxiv -io)
 [ $1 = 'theme' ] && setbg "$image" -q && exit 0
 setbg "$image"
