@@ -1,6 +1,7 @@
 #!/bin/sh
 
 app_list="/home/user/dmscripts/dmenu-custom/apps"
+applications_dir="$XDG_DATA_HOME/applications"
 choice=$(grep -v "#" $app_list | $LAUNCHER -l 10 -i "$@")
 cmd=${choice%% *}
 arguments=${choice#* }
@@ -10,13 +11,13 @@ arguments=${choice#* }
 if [ -r "$app_list.d/$cmd.cli" ]; then
         actual_command="$(cat "$app_list.d/$cmd.cli")"
         $is_arguments && actual_command="$actual_command $arguments"
-        $TERMINAL -e "$actual_command"
+        exec $TERMINAL -e "$actual_command"
 
 elif [ -r "$app_list.d/$cmd.run" ]; then
         actual_command=$(cat "$app_list.d/$cmd.run")
         $is_arguments && actual_command="$actual_command $arguments"
-        printf '%s' "$actual_command" | /bin/sh
+        exec "$actual_command"
 
 else
-        $choice | /bin/sh -s &
+        exec $choice
 fi
